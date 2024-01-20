@@ -1,4 +1,4 @@
-## [Version Compatibility](https://github.com/chenggangpro/reactive-mybatis-support/wiki/VersionCompatibility)
+## Version Compatibility
   * [Compiled JDK](https://github.com/chenggangpro/reactive-mybatis-support/wiki/VersionCompatibility#Compiled-JDK)
   * [Reactor-Bom](https://github.com/chenggangpro/reactive-mybatis-support/wiki/VersionCompatibility#Reactor-Bom)
   * [Mybatis/Mybatis-Spring](https://github.com/chenggangpro/reactive-mybatis-support/wiki/VersionCompatibility#mybatismybatis-spring)
