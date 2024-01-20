@@ -27,7 +27,7 @@
 
   * JDK Usages:
     * Branch 2.x: JDK`8`
-    * Branch 3.x: Using toolchain plug to compile with JDK`11` AND JDK`17`
+    * Branch 3.x: Using toolchain maven plugin to compile with JDK`11` AND JDK`17`
   * Local machine should have docker environment for running unit tests with `testcontainers`.
 
 ## Test Instruction
