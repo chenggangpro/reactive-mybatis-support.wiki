@@ -9,7 +9,7 @@
   * [Associated Concept](https://github.com/chenggangpro/reactive-mybatis-support/wiki/Associations)
   * Basic Operation Instruction
     * [Mybatis XML Config File](https://github.com/chenggangpro/reactive-mybatis-support/wiki/XMLConfigFile)
-    * [Type Handler Associations](https://github.com/chenggangpro/reactive-mybatis-support/wiki/TypeHandler)
+    * [Type Handler Associations](https://github.com/chenggangpro/reactive-mybatis-support/wiki/TypeHandlerAssociations)
     * [Special Compatibility](https://github.com/chenggangpro/reactive-mybatis-support/wiki/SpecialCompatibility)
     * [Server Side Stored Procedure](https://github.com/chenggangpro/reactive-mybatis-support/wiki/Procedure)
   * Integration with Spring Framework
