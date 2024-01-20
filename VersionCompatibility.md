@@ -1,4 +1,4 @@
-#### Version Compatibility
+# Version Compatibility
 
 * Compiled JDK
 
