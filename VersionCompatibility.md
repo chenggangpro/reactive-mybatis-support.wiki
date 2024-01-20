@@ -1,0 +1,86 @@
+#### Version Compatibility
+
+* Compiled JDK
+
+  * Branch: `2.x`
+
+  | Module                    | Version | JDK |
+  |---------------------------|---------|-----|
+  | `mybatis-r2dbc`           | `2.x.x` | 8   |
+  | `mybatis-r2dbc-generator` | `2.x.x` | 8   |
+  | `mybatis-r2dbc-spring`    | `2.x.x` | 8   |
+
+  * Branch: `3.x`
+
+  | Module                    | Version | JDK |
+  |---------------------------|---------|-----|
+  | `mybatis-r2dbc`           | `3.x.x` | 11  |
+  | `mybatis-r2dbc-generator` | `3.x.x` | 11  |
+  | `mybatis-r2dbc-spring`    | `3.x.x` | 17  |
+
+* Reactor-Bom
+
+  * Branch: `2.x`: `≥2022.0.12`
+  * Branch: `3.x`: `≥2023.0.1`
+
+* Mybatis/Mybatis-Spring
+
+  * Branch: `2.x`
+
+  | Module                    | Version | Mybatis | Mybatis-Spring|
+  |---------------------------|---------|-----|-----|
+  | `mybatis-r2dbc`           | `2.x.x` | 8   |`3.5.13`|
+  | `mybatis-r2dbc-spring`    | `2.x.x` | 8   |`2.1.1` |
+
+  * Branch: `3.x`
+
+  | Module                    | Version | Mybatis | Mybatis-Spring|
+  |---------------------------|---------|-----|-----|
+  | `mybatis-r2dbc`           | `3.x.x` | 11  |`3.5.13`|
+  | `mybatis-r2dbc-spring`    | `3.x.x` | 17  |`3.0.3` |
+
+* R2DBC SPI
+
+  * Branch: `2.x`
+
+  | Module                 | Version | R2DBC SPI       |
+  |------------------------|---------|-----------------|
+  | `mybatis-r2dbc`        | `2.x.x` | `0.9.1.RELEASE` |
+  | `mybatis-r2dbc-spring` | `2.x.x` | `0.9.1.RELEASE` |
+
+  * Branch: `3.x`
+
+  | Module                 | Version | R2DBC SPI       |
+  |------------------------|---------|-----------------|
+  | `mybatis-r2dbc`        | `3.x.x` | `1.0.0.RELEASE` |
+  | `mybatis-r2dbc-spring` | `3.x.x` | `1.0.0.RELEASE` |
+
+* Spring Boot
+
+  * Branch: `2.x`
+
+  | Module                 | Version | R2DBC SPI       | Spring Boot         |
+  |------------------------|---------|-----------------|---------------------|
+  | `mybatis-r2dbc`        | `2.x.x` | `0.9.1.RELEASE` | `≥2.7.x and <3.0.0` |
+  | `mybatis-r2dbc-spring` | `2.x.x` | `0.9.1.RELEASE` | `≥2.7.x and <3.0.0` |
+
+  * Branch: `3.x`
+
+  | Module                 | Version | R2DBC SPI       | Spring Boot |
+  |------------------------|---------|-----------------|-------------|
+  | `mybatis-r2dbc`        | `3.x.x` | `1.0.0.RELEASE` | `≥3.0.0`    |
+  | `mybatis-r2dbc-spring` | `3.x.x` | `1.0.0.RELEASE` | `≥3.0.0`    |
+
+* R2DBC Drivers (Already Tests)
+
+  * Branch: `2.x`
+    * `r2dbc-bom`: `Borca-SR2`
+    * `r2dbc-mysql` specific: `0.9.5`
+    * This branch with `r2dbc-spi(0.9.1.RELEASE)` can't work with `Oracle R2DBC Driver`
+
+  * Branch: `3.x`
+    * r2dbc-mysql: 1.0.5
+    * r2dbc-mariadb: 1.1.4
+    * r2dbc-postgresql: 1.0.3.RELEASE
+    * r2dbc-mssql: 1.0.2.RELEASE
+    * oracle-r2dbc: 1.2.0
