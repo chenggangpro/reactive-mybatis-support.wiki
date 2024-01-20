@@ -33,6 +33,7 @@
 ## Test Instruction
 
   * Both `2.x`-branch and `3.x`-branch have running test with standard r2dbc drivers
+
   * Tests view between r2dbc drivers and branches:
   | r2dbc-driver     | `2.x`-branch | `3.x`-branch |
   |------------------|--------------|--------------|
@@ -41,6 +42,7 @@
   | postgresql-r2dbc | ✅           | ✅           |
   | mssql-r2dbc      | ✅           | ✅           |
   | oracle-r2dbc     | ⛔️           | ✅           |
+
   * Tests view between r2dbc drivers and database operations
   | r2dbc-driver     | query | update | transaction | parallel | procedure | dynamic-routing |
   |------------------|-------|--------|-------------|----------|-----------|-----------------|
