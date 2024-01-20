@@ -46,11 +46,12 @@
 
   * Tests view between r2dbc drivers and database operations
 
-  | r2dbc-driver     | query | update | transaction | parallel | procedure | dynamic-routing |
-  |------------------|-------|--------|-------------|----------|-----------|-----------------|
-  | mysql-r2dbc      | ✅    | ✅     | ✅          | ✅       | ⛔️        | ✅              |
-  | mariadb-r2dbc    | ✅    | ✅     | ✅          | ✅       | ✅        | ✅              |
-  | postgresql-r2dbc | ✅    | ✅     | ✅          | ✅       | ⛔️        | ✅              |
-  | mssql-r2dbc      | ✅    | ✅     | ✅          | ✅       | ⛔️        | ✅              |
-  | oracle-r2dbc     | ✅    | ✅     | ✅          | ⛔️       | ⛔️        | ✅              |
+  | r2dbc-driver     | query | update | transaction | parallel   | procedure | dynamic-routing |
+  |------------------|-------|--------|-------------|------------|-----------|-----------------|
+  | mysql-r2dbc      | ✅    | ✅     | ✅          | ✅         | ⛔️        | ✅              |
+  | mariadb-r2dbc    | ✅    | ✅     | ✅          | ✅         | ✅        | ✅              |
+  | postgresql-r2dbc | ✅    | ✅     | ✅          | ⛔         | ⛔️        | ✅              |
+  | mssql-r2dbc      | ✅    | ✅     | ✅          | ⛔         | ⛔️        | ✅              |
+  | oracle-r2dbc     | ✅    | ✅     | ✅          | ⛔️         | ⛔️        | ✅              |
+
   * [Tests Description](https://github.com/chenggangpro/reactive-mybatis-support/wiki/TestsDescription.md)
