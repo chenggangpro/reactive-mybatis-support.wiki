@@ -14,6 +14,7 @@
     * [Type Handler Associations](https://github.com/chenggangpro/reactive-mybatis-support/wiki/TypeHandler.md)
     * [Special Compatibility](https://github.com/chenggangpro/reactive-mybatis-support/wiki/SpecialCompatibility.md)
     * [Server Side Stored Procedure](https://github.com/chenggangpro/reactive-mybatis-support/wiki/Procedure.md)
+    * [Mybatis R2dbc Generator](https://github.com/chenggangpro/reactive-mybatis-support/wiki/MybatisR2dbcGenerator.md)
 
   * Integration with Spring Framework
     * [Mybatis XML Config File](https://github.com/chenggangpro/reactive-mybatis-support/wiki/SpringXMLConfigFile.md)
