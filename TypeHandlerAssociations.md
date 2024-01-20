@@ -1,12 +1,11 @@
 #### JdbcType To R2dbcType
 
-* Default Configuration
-  * By default, `mybatis-r2dbc` mapping JdbcType to R2dbcType by name.[DefaultR2DbcTypeMappingFactory](https://github.com/chenggangpro/reactive-mybatis-support/blob/3.x/mybatis-r2dbc/src/main/java/pro/chenggang/project/reactive/mybatis/support/r2dbc/executor/type/mapping/DefaultR2DbcTypeMappingFactory.java)
-  * You can configure other mappings or replace original mappings by using method in `R2dbcMybatisConfiguration`
+* By default, `mybatis-r2dbc` mapping JdbcType to R2dbcType by name.[DefaultR2DbcTypeMappingFactory](https://github.com/chenggangpro/reactive-mybatis-support/blob/3.x/mybatis-r2dbc/src/main/java/pro/chenggang/project/reactive/mybatis/support/r2dbc/executor/type/mapping/DefaultR2DbcTypeMappingFactory.java)
+* You can configure other mappings or replace original mappings by using method in `R2dbcMybatisConfiguration`
     
-    ```java
-    r2dbcMybatisConfiguration.registerR2dbcTypeMapping(JdbcType.xxx, R2dbcType.xxx);
-    ```
+  ```java
+  r2dbcMybatisConfiguration.registerR2dbcTypeMapping(JdbcType.xxx, R2dbcType.xxx);
+  ```
 
 #### R2dbcTypeHandlerAdapter
 
