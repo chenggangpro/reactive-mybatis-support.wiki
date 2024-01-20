@@ -18,6 +18,8 @@
     <parameterMap>
         <!-- ...... -->
         <parameter property="clobContent" jdbcType="CLOB" typeHandler="pro.chenggang.project.reactive.mybatis.support.r2dbc.executor.type.support.ForceToUseR2dbcTypeHandlerAdapter"/>
+        <!-- or  with type alias -->
+        <parameter property="clobContent" jdbcType="CLOB" typeHandler="ForceToUseR2dbcTypeHandlerAdapter"/>
     </parameterMap>
     ```
   * For result map
@@ -26,6 +28,8 @@
     <resultMap>
         <!-- ...... -->
         <result column="blob_content" property="blobContent" typeHandler="pro.chenggang.project.reactive.mybatis.support.r2dbc.executor.type.support.ForceToUseR2dbcTypeHandlerAdapter"/>
+        <!-- or  with type alias -->
+        <result column="blob_content" property="blobContent" typeHandler="ForceToUseR2dbcTypeHandlerAdapter"/>
     </resultMap>
     ```
   * Configure with `R2dbcMybatisConfiguration`
