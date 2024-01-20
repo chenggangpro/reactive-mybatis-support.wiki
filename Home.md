@@ -1,5 +1,3 @@
-`reactive-mybatis-support` is aimed to adapt original `mybatis3` framework for use in reactive projects with r2dbc drivers.
-
 ## [Version Compatibility](https://github.com/chenggangpro/reactive-mybatis-support/wiki/VersionCompatibility.md)
   * [Compiled JDK](https://github.com/chenggangpro/reactive-mybatis-support/wiki/VersionCompatibility#Compiled-JDK)
   * [Reactor-Bom](https://github.com/chenggangpro/reactive-mybatis-support/wiki/VersionCompatibility#Reactor-Bom)
@@ -11,7 +9,6 @@
 ## Usages
 
   * [Association/Difference List](https://github.com/chenggangpro/reactive-mybatis-support/wiki/Association.md)
-
   * Basic Operation Instruction
     * [Mybatis XML Config File](https://github.com/chenggangpro/reactive-mybatis-support/wiki/XMLConfigFile.md)
     * [Type Handler Associations](https://github.com/chenggangpro/reactive-mybatis-support/wiki/TypeHandler.md)
@@ -33,25 +30,24 @@
 ## Test Instruction
 
   * Both `2.x`-branch and `3.x`-branch have running test with standard r2dbc drivers
-
   * Tests view between r2dbc drivers and branches:
 
-  | r2dbc-driver     | `2.x`-branch | `3.x`-branch |
-  |------------------|--------------|--------------|
-  | mysql-r2dbc      | ✅           | ✅           |
-  | mariadb-r2dbc    | ✅           | ✅           |
-  | postgresql-r2dbc | ✅           | ✅           |
-  | mssql-r2dbc      | ✅           | ✅           |
-  | oracle-r2dbc     | ⛔️           | ✅           |
+    | r2dbc-driver     | `2.x`-branch | `3.x`-branch |
+    |------------------|--------------|--------------|
+    | mysql-r2dbc      | ✅           | ✅           |
+    | mariadb-r2dbc    | ✅           | ✅           |
+    | postgresql-r2dbc | ✅           | ✅           |
+    | mssql-r2dbc      | ✅           | ✅           |
+    | oracle-r2dbc     | ⛔️           | ✅           |
 
   * Tests view between r2dbc drivers and database operations
 
-  | r2dbc-driver     | query | update | transaction | parallel   | procedure | dynamic-routing |
-  |------------------|-------|--------|-------------|------------|-----------|-----------------|
-  | mysql-r2dbc      | ✅    | ✅     | ✅          | ✅         | ⛔️        | ✅              |
-  | mariadb-r2dbc    | ✅    | ✅     | ✅          | ✅         | ✅        | ✅              |
-  | postgresql-r2dbc | ✅    | ✅     | ✅          | ⛔         | ⛔️        | ✅              |
-  | mssql-r2dbc      | ✅    | ✅     | ✅          | ⛔         | ⛔️        | ✅              |
-  | oracle-r2dbc     | ✅    | ✅     | ✅          | ⛔️         | ⛔️        | ✅              |
+    | r2dbc-driver     | query | update | transaction | parallel   | procedure | dynamic-routing |
+    |------------------|-------|--------|-------------|------------|-----------|-----------------|
+    | mysql-r2dbc      | ✅    | ✅     | ✅          | ✅         | ⛔️        | ✅              |
+    | mariadb-r2dbc    | ✅    | ✅     | ✅          | ✅         | ✅        | ✅              |
+    | postgresql-r2dbc | ✅    | ✅     | ✅          | ⛔         | ⛔️        | ✅              |
+    | mssql-r2dbc      | ✅    | ✅     | ✅          | ⛔         | ⛔️        | ✅              |
+    | oracle-r2dbc     | ✅    | ✅     | ✅          | ⛔️         | ⛔️        | ✅              |
 
   * [Tests Description](https://github.com/chenggangpro/reactive-mybatis-support/wiki/TestsDescription.md)
