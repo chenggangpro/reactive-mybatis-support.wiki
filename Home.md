@@ -8,7 +8,7 @@
 
 ## Usages
 
-  * [Association/Difference List](https://github.com/chenggangpro/reactive-mybatis-support/wiki/Association)
+  * [Associated Concept](https://github.com/chenggangpro/reactive-mybatis-support/wiki/Associations)
   * Basic Operation Instruction
     * [Mybatis XML Config File](https://github.com/chenggangpro/reactive-mybatis-support/wiki/XMLConfigFile)
     * [Type Handler Associations](https://github.com/chenggangpro/reactive-mybatis-support/wiki/TypeHandler)
