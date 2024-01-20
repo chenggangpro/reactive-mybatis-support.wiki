@@ -1,6 +1,4 @@
-# Version Compatibility
-
-* Compiled JDK
+### Compiled JDK
 
   * Branch: `2.x`
 
@@ -18,12 +16,12 @@
   | `mybatis-r2dbc-generator` | `3.x.x` | 11  |
   | `mybatis-r2dbc-spring`    | `3.x.x` | 17  |
 
-* Reactor-Bom
+### Reactor-Bom
 
   * Branch: `2.x`: `≥2022.0.12`
   * Branch: `3.x`: `≥2023.0.1`
 
-* Mybatis/Mybatis-Spring
+### Mybatis/Mybatis-Spring
 
   * Branch: `2.x`
 
@@ -39,7 +37,7 @@
   | `mybatis-r2dbc`           | `3.x.x` | 11  |`3.5.13`|
   | `mybatis-r2dbc-spring`    | `3.x.x` | 17  |`3.0.3` |
 
-* R2DBC SPI
+### R2DBC SPI
 
   * Branch: `2.x`
 
@@ -55,7 +53,7 @@
   | `mybatis-r2dbc`        | `3.x.x` | `1.0.0.RELEASE` |
   | `mybatis-r2dbc-spring` | `3.x.x` | `1.0.0.RELEASE` |
 
-* Spring Boot
+### Spring Boot
 
   * Branch: `2.x`
 
@@ -71,7 +69,7 @@
   | `mybatis-r2dbc`        | `3.x.x` | `1.0.0.RELEASE` | `≥3.0.0`    |
   | `mybatis-r2dbc-spring` | `3.x.x` | `1.0.0.RELEASE` | `≥3.0.0`    |
 
-* R2DBC Drivers (Already Tests)
+### R2DBC Drivers (Already Tests)
 
   * Branch: `2.x`
     * `r2dbc-bom`: `Borca-SR2`
