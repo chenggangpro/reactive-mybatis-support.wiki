@@ -1,4 +1,4 @@
-## [Version Compatibility](https://github.com/chenggangpro/reactive-mybatis-support/wiki/VersionCompatibility.md)
+## [Version Compatibility](https://github.com/chenggangpro/reactive-mybatis-support/wiki/VersionCompatibility)
   * [Compiled JDK](https://github.com/chenggangpro/reactive-mybatis-support/wiki/VersionCompatibility#Compiled-JDK)
   * [Reactor-Bom](https://github.com/chenggangpro/reactive-mybatis-support/wiki/VersionCompatibility#Reactor-Bom)
   * [Mybatis/Mybatis-Spring](https://github.com/chenggangpro/reactive-mybatis-support/wiki/VersionCompatibility#mybatismybatis-spring)
@@ -8,18 +8,18 @@
 
 ## Usages
 
-  * [Association/Difference List](https://github.com/chenggangpro/reactive-mybatis-support/wiki/Association.md)
+  * [Association/Difference List](https://github.com/chenggangpro/reactive-mybatis-support/wiki/Association)
   * Basic Operation Instruction
-    * [Mybatis XML Config File](https://github.com/chenggangpro/reactive-mybatis-support/wiki/XMLConfigFile.md)
-    * [Type Handler Associations](https://github.com/chenggangpro/reactive-mybatis-support/wiki/TypeHandler.md)
-    * [Special Compatibility](https://github.com/chenggangpro/reactive-mybatis-support/wiki/SpecialCompatibility.md)
-    * [Server Side Stored Procedure](https://github.com/chenggangpro/reactive-mybatis-support/wiki/Procedure.md)
-    * [Mybatis R2dbc Generator](https://github.com/chenggangpro/reactive-mybatis-support/wiki/MybatisR2dbcGenerator.md)
+    * [Mybatis XML Config File](https://github.com/chenggangpro/reactive-mybatis-support/wiki/XMLConfigFile)
+    * [Type Handler Associations](https://github.com/chenggangpro/reactive-mybatis-support/wiki/TypeHandler)
+    * [Special Compatibility](https://github.com/chenggangpro/reactive-mybatis-support/wiki/SpecialCompatibility)
+    * [Server Side Stored Procedure](https://github.com/chenggangpro/reactive-mybatis-support/wiki/Procedure)
+    * [Mybatis R2dbc Generator](https://github.com/chenggangpro/reactive-mybatis-support/wiki/MybatisR2dbcGenerator)
 
   * Integration with Spring Framework
-    * [Mybatis XML Config File](https://github.com/chenggangpro/reactive-mybatis-support/wiki/SpringXMLConfigFile.md)
-    * [Configurations](https://github.com/chenggangpro/reactive-mybatis-support/wiki/Configurations.md)
-    * [Dynamic Database Routing](https://github.com/chenggangpro/reactive-mybatis-support/wiki/DynamicDatabaseRouting.md)
+    * [Mybatis XML Config File](https://github.com/chenggangpro/reactive-mybatis-support/wiki/SpringXMLConfigFile)
+    * [Configurations](https://github.com/chenggangpro/reactive-mybatis-support/wiki/Configurations)
+    * [Dynamic Database Routing](https://github.com/chenggangpro/reactive-mybatis-support/wiki/DynamicDatabaseRouting)
 
 ## Development Instruction
 
@@ -51,4 +51,4 @@
     | mssql-r2dbc      | ✅    | ✅     | ✅          | ⛔         | ⛔️        | ✅              |
     | oracle-r2dbc     | ✅    | ✅     | ✅          | ⛔️         | ⛔️        | ✅              |
 
-  * [Tests Description](https://github.com/chenggangpro/reactive-mybatis-support/wiki/TestsDescription.md)
+  * [Tests Description](https://github.com/chenggangpro/reactive-mybatis-support/wiki/TestsDescription)
