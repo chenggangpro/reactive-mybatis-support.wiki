@@ -25,14 +25,14 @@
 
   * Branch: `2.x`
 
-  | Module                    | Version | Mybatis | Mybatis-Spring|
-  |---------------------------|---------|---------|---------------|
-  | `mybatis-r2dbc`           | `2.x.x` | 8       |`3.5.13`       |
-  | `mybatis-r2dbc-spring`    | `2.x.x` | 8       |`2.1.1`        |
+  | Module                    | Version | JDK | Mybatis-Spring|
+  |---------------------------|-----|---------|---------------|
+  | `mybatis-r2dbc`           | `2.x.x` | 8   |`3.5.13`       |
+  | `mybatis-r2dbc-spring`    | `2.x.x` | 8   |`2.1.1`        |
 
   * Branch: `3.x`
 
-  | Module                    | Version | Mybatis | Mybatis-Spring|
+  | Module                    | Version | JDK | Mybatis-Spring|
   |---------------------------|---------|---------|---------------|
   | `mybatis-r2dbc`           | `3.x.x` | 11      |`3.5.13`       |
   | `mybatis-r2dbc-spring`    | `3.x.x` | 17      |`3.0.3`        |
