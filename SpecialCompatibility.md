@@ -16,6 +16,52 @@
 * [`resultOrdered="false"` Related Test](https://github.com/chenggangpro/reactive-mybatis-support/blob/3.x/mybatis-r2dbc/src/test/java/pro/chenggang/project/reactive/mybatis/support/r2dbc/execution/query/many/ManyQueryMapperTests.java#L101)
 * [`resultOrdered="true"` Related Test](https://github.com/chenggangpro/reactive-mybatis-support/blob/3.x/mybatis-r2dbc/src/test/java/pro/chenggang/project/reactive/mybatis/support/r2dbc/execution/query/many/ManyQueryMapperTests.java#L128)
 
+#### Transaction operation
+
+* To implement transaction operations:
+  * When using `mybatis-r2dbc` without `SpringFramework`
+    * the configuration of `R2dbcConfiguration` --> `R2dbcEnvironment` --> `usingDefaultTransactionProxy` must be true.
+    ```java
+    R2dbcEnvironment r2dbcEnvironment = new R2dbcEnvironment.Builder("ENV-NAME")
+                .withDefaultTransactionProxy(true)  // this should be true
+                .connectionFactory(connectionFactory)
+                .build();
+    r2dbcMybatisConfiguration.setR2dbcEnvironment(r2dbcEnvironment);
+    ```
+  * When using `mybatis-r2dbc` without `SpringFramework`
+    * the transaction operation should be controlled by Spring's `R2dbcTransactionManager`
+    
+* Manual transaction operation:
+  * To using transaction , the execution should work with [ReactiveSqlSessionOperator](https://github.com/chenggangpro/reactive-mybatis-support/blob/3.x/mybatis-r2dbc/src/main/java/pro/chenggang/project/reactive/mybatis/support/r2dbc/defaults/DefaultReactiveSqlSessionOperator.java)
+  ```java
+  ReactiveSqlSessionOperator reactiveSqlSessionOperator = new DefaultReactiveSqlSessionOperator(
+                                    reactiveSqlSessionFactory
+                            );
+  // execute with specific ReactiveSqlSessionProfile to implement specific isolation level
+  reactiveSqlSessionOperator.execute(
+          ReactiveSqlSessionProfile.of(false, IsolationLevel.READ_UNCOMMITTED,true),
+          reactiveSession -> {
+              DeleteMapper deleteMapper = reactiveSession.getMapper(DeleteMapper.class);
+              return deleteMapper.deleteByDeptNo(4L);
+          }
+  );
+  // execute mono with rollback 
+  reactiveSqlSessionOperator.executeAndRollback(
+          reactiveSession -> {
+              DeleteMapper deleteMapper = reactiveSession.getMapper(DeleteMapper.class);
+              return deleteMapper.deleteByDeptNo(4L);
+          }
+  );
+  // execute flux with commit 
+  reactiveSqlSessionOperator.executeManyAndCommit(
+          reactiveSession -> {
+              DeleteMapper deleteMapper = reactiveSession.getMapper(DeleteMapper.class);
+              return deleteMapper.deleteByDeptNo(4L);
+          }
+  );
+  ```
+  * [Manual Transaction Test](https://github.com/chenggangpro/reactive-mybatis-support/blob/3.x/mybatis-r2dbc/src/test/java/pro/chenggang/project/reactive/mybatis/support/r2dbc/execution/transaction/parallel/ParallelTransactionTest.java)
+  
 #### Other
 
 * Mapper Method's return type could be `Flux<T>`/`Mono<T>`/`Mono<Void>`/`Flux<Void>`, and `void` is not allowed.

@@ -14,7 +14,7 @@
     * [Server Side Stored Procedure](https://github.com/chenggangpro/reactive-mybatis-support/wiki/ServerSideStoredProcedure)
   * Integration with Spring Framework
     * [Mybatis XML Config File](https://github.com/chenggangpro/reactive-mybatis-support/wiki/SpringXMLConfigFile)
-    * [Configurations](https://github.com/chenggangpro/reactive-mybatis-support/wiki/Configurations)
+    * [Configurations](https://github.com/chenggangpro/reactive-mybatis-support/wiki/SpringConfigurations)
     * [Dynamic Database Routing](https://github.com/chenggangpro/reactive-mybatis-support/wiki/DynamicDatabaseRouting)
 ## Test Instruction
   * [Tests Description](https://github.com/chenggangpro/reactive-mybatis-support/wiki/TestsDescription)

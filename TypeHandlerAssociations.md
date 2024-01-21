@@ -11,6 +11,10 @@
 
 * `R2dbcTypeHandlerAdapter` is used to customize type handler with r2dbc
 * The default implementations is [R2dbcTypeHandlerAdapter Package](https://github.com/chenggangpro/reactive-mybatis-support/blob/3.x/mybatis-r2dbc/src/main/java/pro/chenggang/project/reactive/mybatis/support/r2dbc/executor/type/defaults)
+* Register R2dbcTypeHandlerAdapter:
+  ```java
+  r2dbcMybatisConfiguration.getR2dbcTypeHandlerAdapterRegistry().register( ... );
+  ```
 * If both `TypeHandler` of `mybatis3` and `R2dbcTypeHandlerAdapter` of `mybatis-r2dbc` exist, and you want force using `R2dbcTypeHandlerAdapter`, you need configure `typehandler` as below
   * For parameter map
     

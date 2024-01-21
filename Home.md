@@ -18,7 +18,7 @@
 
   * Integration with Spring Framework
     * [Mybatis XML Config File](https://github.com/chenggangpro/reactive-mybatis-support/wiki/SpringXMLConfigFile)
-    * [Configurations](https://github.com/chenggangpro/reactive-mybatis-support/wiki/Configurations)
+    * [Configurations](https://github.com/chenggangpro/reactive-mybatis-support/wiki/SpringConfigurations)
     * [Dynamic Database Routing](https://github.com/chenggangpro/reactive-mybatis-support/wiki/DynamicDatabaseRouting)
 
 ## Development Instruction
@@ -52,3 +52,6 @@
     | oracle-r2dbc     | ✅    | ✅     | ✅          | ⛔️         | ⛔️        | ✅              |
 
   * [Tests Description](https://github.com/chenggangpro/reactive-mybatis-support/wiki/TestsDescription)
+  * The online tests run with `mariadb-r2dbc` and `testcontainer` are in `github action`.
+    * [Branch 3.x](https://github.com/chenggangpro/reactive-mybatis-support/actions/workflows/workflow-3.x.yml)
+    * [Branch 2.x](https://github.com/chenggangpro/reactive-mybatis-support/actions/workflows/workflow-2.x.yml)
