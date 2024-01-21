@@ -57,23 +57,23 @@
 ```java
 public Mono<Void> runWithDynamicRouting() {
     Mono<Void> mysqlExecution = R2dbcMybatisDatabaseRoutingOperator.executeMono(
-            MySQLContainer.class.getSimpleName(), // this should equals the `name` proerty in definition 
+            MySQLContainer.class.getSimpleName(), // this should equals the `name` property in definition 
             applicationService.runWithoutTransaction()
     );
     Mono<Void> mariadbExecution = R2dbcMybatisDatabaseRoutingOperator.executeMono(
-            MariaDBContainer.class.getSimpleName(), // this should equals the `name` proerty in definition
+            MariaDBContainer.class.getSimpleName(), // this should equals the `name` property in definition
             applicationService.runWithoutTransaction()
     );
     Mono<Void> postgresExecution = R2dbcMybatisDatabaseRoutingOperator.executeMono(
-            PostgreSQLContainer.class.getSimpleName(), // this should equals the `name` proerty in definition
+            PostgreSQLContainer.class.getSimpleName(), // this should equals the `name` property in definition
             applicationService.runWithoutTransaction()
     );
     Mono<Void> mssqlExecution = R2dbcMybatisDatabaseRoutingOperator.executeMono(
-            MSSQLServerContainer.class.getSimpleName(), // this should equals the `name` proerty in definition
+            MSSQLServerContainer.class.getSimpleName(), // this should equals the `name` property in definition
             applicationService.runWithoutTransaction()
     );
     Mono<Void> oracleExecution = R2dbcMybatisDatabaseRoutingOperator.executeMono(
-            OracleContainer.class.getSimpleName(), // this should equals the `name` proerty in definition
+            OracleContainer.class.getSimpleName(), // this should equals the `name` property in definition
             applicationService.runWithoutTransaction()
     );
     return Flux.concat(mysqlExecution, mariadbExecution, postgresExecution, mssqlExecution, oracleExecution)
