@@ -1,7 +1,7 @@
 #### Configuration properties
 
-* The original `mybatis3`'s configuration properties' namespace is move to `r2dbc.mybaitis.xxxx`
-* The `ConnectionFactory` 's configuration is located in namespace `spring.r2dbc.mybatis.xxxx`
+* The namespace in properties of original `mybatis3`'s configuration is move to `r2dbc.mybaitis.xxxx`
+* The configuration of `ConnectionFactory` is located in namespace `spring.r2dbc.mybatis.xxxx`
 * The `mybatis-r2dbc` configuration properties --> [R2dbcMybatisProperties](https://github.com/chenggangpro/reactive-mybatis-support/blob/3.x/mybatis-r2dbc-spring/src/main/java/pro/chenggang/project/reactive/mybatis/support/r2dbc/spring/properties/R2dbcMybatisProperties.java)
 * The `ConnectionFactory` configuration properties --> [R2dbcMybatisConnectionFactoryProperties](https://github.com/chenggangpro/reactive-mybatis-support/blob/3.x/mybatis-r2dbc-spring/src/main/java/pro/chenggang/project/reactive/mybatis/support/r2dbc/spring/properties/R2dbcMybatisConnectionFactoryProperties.java)
 * Sample configuration yaml:

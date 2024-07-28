@@ -24,7 +24,7 @@
   * Local machine should have docker environment for running unit tests with `testcontainers`.
 ## Test Instruction
   * Both `2.x`-branch and `3.x`-branch have running test with standard r2dbc drivers
-  * Tests view between r2dbc drivers and branches:
+  * Test views between r2dbc drivers and branches:
 
     | r2dbc-driver     | `2.x`-branch | `3.x`-branch |
     |------------------|--------------|--------------|
@@ -34,7 +34,7 @@
     | mssql-r2dbc      | ✅           | ✅           |
     | oracle-r2dbc     | ⛔️           | ✅           |
 
-  * Tests view between r2dbc drivers and database operations
+  * Test views between r2dbc drivers and database operations
 
     | r2dbc-driver     | query | update | transaction | parallel   | procedure | dynamic-routing |
     |------------------|-------|--------|-------------|------------|-----------|-----------------|
