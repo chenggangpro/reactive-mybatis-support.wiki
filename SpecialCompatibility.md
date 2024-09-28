@@ -28,7 +28,7 @@
                 .build();
     r2dbcMybatisConfiguration.setR2dbcEnvironment(r2dbcEnvironment);
     ```
-  * When using `mybatis-r2dbc` without `SpringFramework`
+  * When using `mybatis-r2dbc` with `SpringFramework`
     * the transaction operation should be controlled by Spring's `R2dbcTransactionManager`
     
 * Manual transaction operation:
@@ -62,7 +62,7 @@
           }
   );
   ```
-  * If execution run with given ReactiveSqlSession, you should use `ReactiveSqlSessionOperator`'s static method like below: 
+  * If the execution runs with given ReactiveSqlSession, you should use `ReactiveSqlSessionOperator`'s static method like below: 
   ```java
   ReactiveSqlSession reactiveSqlSession = reactiveSqlSessionFactory.openSession(ReactiveSqlSessionProfile.of(IsolationLevel.READ_UNCOMMITTED));
   ReactiveSqlSessionOperator.executeMonoThenClose(reactiveSqlSession,

@@ -55,7 +55,7 @@
             <!-- pro.chenggang.project.reactive.mybatis.support.r2dbc.binding.ConnectionPoolConfigurationConfigurer -->
             <property name="@configurer" value="${mysql.configurer}"/>
             <!-- this property is used to automatic manage the transaction behaviour , default is true -->
-            <!-- if this property is configured as false , then you should manage transaction and resource release manually （NOT RECOMMENDED） -->
+            <!-- if this property's value is false , then you should manage transaction and resource release manually （NOT RECOMMENDED） -->
             <property name="@defaultTransactionProxy" value="false"/>
           </dataSource>
         </environment>
