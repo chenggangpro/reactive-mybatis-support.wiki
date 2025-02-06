@@ -10,6 +10,7 @@
   * Basic Operation Instruction
     * [Mybatis XML Config File](https://github.com/chenggangpro/reactive-mybatis-support/wiki/XMLConfigFile)
     * [Type Handler Associations](https://github.com/chenggangpro/reactive-mybatis-support/wiki/TypeHandlerAssociations)
+    * [Dialect Configuration](https://github.com/chenggangpro/reactive-mybatis-support/wiki/DialectConfiguration)
     * [Special Compatibility](https://github.com/chenggangpro/reactive-mybatis-support/wiki/SpecialCompatibility)
     * [Server Side Stored Procedure](https://github.com/chenggangpro/reactive-mybatis-support/wiki/ServerSideStoredProcedure)
     * [Mybatis R2dbc Generator](https://github.com/chenggangpro/reactive-mybatis-support/wiki/MybatisR2dbcGenerator)
