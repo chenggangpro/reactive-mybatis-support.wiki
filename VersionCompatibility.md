@@ -10,11 +10,13 @@
 
   * Branch: `3.x`
 
-  | Module                    | Version | JDK |
-  |---------------------------|---------|-----|
-  | `mybatis-r2dbc`           | `3.x.x` | 11  |
-  | `mybatis-r2dbc-generator` | `3.x.x` | 11  |
-  | `mybatis-r2dbc-spring`    | `3.x.x` | 17  |
+  | Module                    | Version  | JDK |
+  |---------------------------|----------|-----|
+  | `mybatis-r2dbc`           | `3.0.x`  | 11  |
+  | `mybatis-r2dbc-generator` | `3.0.x`  | 11  |
+  | `mybatis-r2dbc`           | `3.1.x~` | 17  |
+  | `mybatis-r2dbc-generator` | `3.1.x~` | 17  |
+  | `mybatis-r2dbc-spring`    | `3.1.x~` | 17  |
 
 ### Reactor-Bom
 
@@ -25,17 +27,18 @@
 
   * Branch: `2.x`
 
-  | Module                    | Version | JDK | Mybatis-Spring|
-  |---------------------------|-----|---------|---------------|
-  | `mybatis-r2dbc`           | `2.x.x` | 8   |`3.5.13`       |
-  | `mybatis-r2dbc-spring`    | `2.x.x` | 8   |`2.1.1`        |
+  | Module                 | Version | JDK | Mybatis-Spring |
+  |------------------------|---------|-----|----------------|
+  | `mybatis-r2dbc`        | `2.x.x` | 8   | `3.5.13`       |
+  | `mybatis-r2dbc-spring` | `2.x.x` | 8   | `2.1.1`        |
 
   * Branch: `3.x`
 
-  | Module                    | Version | JDK | Mybatis-Spring|
-  |---------------------------|---------|---------|---------------|
-  | `mybatis-r2dbc`           | `3.x.x` | 11      |`3.5.13`       |
-  | `mybatis-r2dbc-spring`    | `3.x.x` | 17      |`3.0.3`        |
+  | Module                 | Version  | JDK | Mybatis-Spring |
+  |------------------------|----------|-----|----------------|
+  | `mybatis-r2dbc`        | `3.0.x`  | 11  | `3.5.13`       |
+  | `mybatis-r2dbc`        | `3.1.x~` | 17  | `3.5.13`       |
+  | `mybatis-r2dbc-spring` | `3.x.x`  | 17  | `3.0.3`        |
 
 ### R2DBC SPI
 
@@ -77,8 +80,8 @@
     * This branch with `r2dbc-spi(0.9.1.RELEASE)` can't work with `Oracle R2DBC Driver`,see `oracle-r2dbc`'s explanation
 
   * Branch: `3.x`
-    * `r2dbc-mysql`: `1.0.5`
-    * `r2dbc-mariadb`: `1.1.4`
-    * `r2dbc-postgresql`: `1.0.3.RELEASE`
-    * `r2dbc-mssql`: `1.0.2.RELEASE`
-    * `oracle-r2dbc`: `1.2.0`
+    * `r2dbc-mysql`: `1.4.1`
+    * `r2dbc-mariadb`: `1.3.0`
+    * `r2dbc-postgresql`: `1.1.0.RELEASE`
+    * `r2dbc-mssql`: `1.0.3.RELEASE`
+    * `oracle-r2dbc`: `1.3.0`

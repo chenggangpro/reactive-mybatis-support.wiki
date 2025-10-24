@@ -38,41 +38,28 @@
                                     reactiveSqlSessionFactory
                             );
   // execute with specific ReactiveSqlSessionProfile to specify isolation level
-  reactiveSqlSessionOperator.executeThenClose(ReactiveSqlSessionProfile.of(IsolationLevel.READ_UNCOMMITTED),
-          (session, profile) -> {
-              DeleteMapper deleteMapper = session.getMapper(DeleteMapper.class);
-              // profile.forceToRollback(); // if execution required a rollback
-              return deleteMapper.deleteByDeptNo(4L);
+
+  reactiveSqlSessionOperator.executeMonoThenClose(
+          ReactiveSqlSessionProfile.builder().withIsolationLevel(IsolationLevel.READ_COMMITTED)
+                  .forceToRollback()
+                  .build(),
+          reactiveSqlSession -> {
+              UpdateMapper updateMapper = reactiveSqlSession.getMapper(UpdateMapper.class);
+              return updateMapper.updateDeptByDeptNo(dept);
           }
   );
+  
   // execute mono with default profile 
   reactiveSqlSessionOperator.executeMonoThenClose(
-          (session, profile) -> {
-              DeleteMapper deleteMapper = session.getMapper(DeleteMapper.class);
-              // profile.forceToRollback(); // if execution required a rollback
-              return deleteMapper.deleteByDeptNo(4L);
-          }
+        ReactiveSqlSessionProfile.builder().build(),
+        reactiveSqlSession -> {
+            UpdateMapper updateMapper = reactiveSqlSession.getMapper(UpdateMapper.class);
+            return updateMapper.updateDeptByDeptNo(dept);
+        }
   );
-  // execute flux with default profile 
-  reactiveSqlSessionOperator.executeManyAndCommit(
-          (session, profile) -> {
-              DeleteMapper deleteMapper = session.getMapper(DeleteMapper.class);
-              // profile.forceToRollback(); // if execution required a rollback
-              return deleteMapper.deleteByDeptNo(4L);
-          }
-  );
+
   ```
-  * If the execution runs with given ReactiveSqlSession, you should use `ReactiveSqlSessionOperator`'s static method like below: 
-  ```java
-  ReactiveSqlSession reactiveSqlSession = reactiveSqlSessionFactory.openSession(ReactiveSqlSessionProfile.of(IsolationLevel.READ_UNCOMMITTED));
-  ReactiveSqlSessionOperator.executeMonoThenClose(reactiveSqlSession,
-          (session, profile) -> {
-              DeleteMapper deleteMapper = session.getMapper(DeleteMapper.class);
-              // profile.forceToRollback(); // if execution required a rollback
-              return deleteMapper.deleteByDeptNo(4L);
-          }
-  );
-  ```
+
   * [Manual Transaction Test](https://github.com/chenggangpro/reactive-mybatis-support/blob/3.x/mybatis-r2dbc/src/test/java/pro/chenggang/project/reactive/mybatis/support/r2dbc/execution/transaction/parallel/ParallelTransactionTest.java)
   
 #### Other
