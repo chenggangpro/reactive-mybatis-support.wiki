@@ -21,7 +21,7 @@
 ## Development Instruction
   * JDK Usages:
     * Branch 2.x: JDK`8`
-    * Branch 3.x: Using toolchains maven plugin to compile with JDK`11` and JDK`17` before 3.1.x, after 3.1.x all module compiled with JDK `17`
+    * Branch 3.x: Using toolchains maven plugin to compile with JDK`11` and JDK`17` before 3.1.x, after 3.1.x all modules are compiled with JDK `17`
   * Local machine should have docker environment for running unit tests with `testcontainers`.
 ## Test Instruction
   * Both `2.x`-branch and `3.x`-branch have running test with standard r2dbc drivers
