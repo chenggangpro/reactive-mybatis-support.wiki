@@ -21,7 +21,7 @@
 ## Development Instruction
   * JDK Usages:
     * Branch 2.x: JDK`8`
-    * Branch 3.x: Using toolchains maven plugin to compile with JDK`11` and JDK`17`
+    * Branch 3.x: Using toolchains maven plugin to compile with JDK`11` and JDK`17` before 3.1.x, after 3.1.x all module compiled with JDK `17`
   * Local machine should have docker environment for running unit tests with `testcontainers`.
 ## Test Instruction
   * Both `2.x`-branch and `3.x`-branch have running test with standard r2dbc drivers
@@ -29,21 +29,21 @@
 
     | r2dbc-driver     | `2.x`-branch | `3.x`-branch |
     |------------------|--------------|--------------|
-    | mysql-r2dbc      | ✅           | ✅           |
-    | mariadb-r2dbc    | ✅           | ✅           |
-    | postgresql-r2dbc | ✅           | ✅           |
-    | mssql-r2dbc      | ✅           | ✅           |
-    | oracle-r2dbc     | ⛔️           | ✅           |
+    | mysql-r2dbc      | ✅            | ✅            |
+    | mariadb-r2dbc    | ✅            | ✅            |
+    | postgresql-r2dbc | ✅            | ✅            |
+    | mssql-r2dbc      | ✅            | ✅            |
+    | oracle-r2dbc     | ⛔️           | ✅            |
 
   * Test views between r2dbc drivers and database operations
 
-    | r2dbc-driver     | query | update | transaction | parallel   | procedure | dynamic-routing |
-    |------------------|-------|--------|-------------|------------|-----------|-----------------|
-    | mysql-r2dbc      | ✅    | ✅     | ✅          | ✅         | ⛔️        | ✅              |
-    | mariadb-r2dbc    | ✅    | ✅     | ✅          | ✅         | ✅        | ✅              |
-    | postgresql-r2dbc | ✅    | ✅     | ✅          | ⛔         | ⛔️        | ✅              |
-    | mssql-r2dbc      | ✅    | ✅     | ✅          | ⛔         | ⛔️        | ✅              |
-    | oracle-r2dbc     | ✅    | ✅     | ✅          | ⛔️         | ⛔️        | ✅              |
+    | r2dbc-driver     | query | update | transaction | parallel | procedure | dynamic-routing |
+    |------------------|-------|--------|-------------|----------|-----------|-----------------|
+    | mysql-r2dbc      | ✅     | ✅      | ✅           | ✅        | ⛔️        | ✅               |
+    | mariadb-r2dbc    | ✅     | ✅      | ✅           | ✅        | ✅         | ✅               |
+    | postgresql-r2dbc | ✅     | ✅      | ✅           | ⛔        | ⛔️        | ✅               |
+    | mssql-r2dbc      | ✅     | ✅      | ✅           | ⛔        | ⛔️        | ✅               |
+    | oracle-r2dbc     | ✅     | ✅      | ✅           | ⛔️       | ⛔️        | ✅               |
 
   * [Tests Description](https://github.com/chenggangpro/reactive-mybatis-support/wiki/TestsDescription)
   * The online tests run with `mariadb-r2dbc` and `testcontainer` are in `github action`.
