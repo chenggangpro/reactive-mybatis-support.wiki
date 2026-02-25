@@ -72,6 +72,13 @@
   | `mybatis-r2dbc`        | `3.x.x` | `1.0.0.RELEASE` | `≥3.0.0`    |
   | `mybatis-r2dbc-spring` | `3.x.x` | `1.0.0.RELEASE` | `≥3.0.0`    |
 
+* Branch: `4.x`
+
+| Module                 | Version | R2DBC SPI       | Spring Boot |
+|------------------------|---------|-----------------|-------------|
+| `mybatis-r2dbc`        | `4.x.x` | `1.0.0.RELEASE` | `≥4.0.0`    |
+| `mybatis-r2dbc-spring` | `4.x.x` | `1.0.0.RELEASE` | `≥4.0.0`    |
+
 ### R2DBC Drivers (Already Tests)
 
   * Branch: `2.x`
@@ -80,6 +87,13 @@
     * This branch with `r2dbc-spi(0.9.1.RELEASE)` can't work with `Oracle R2DBC Driver`,see `oracle-r2dbc`'s explanation
 
   * Branch: `3.x`
+    * `r2dbc-mysql`: `1.4.1`
+    * `r2dbc-mariadb`: `1.3.0`
+    * `r2dbc-postgresql`: `1.1.0.RELEASE`
+    * `r2dbc-mssql`: `1.0.3.RELEASE`
+    * `oracle-r2dbc`: `1.3.0`
+
+* Branch: `4.x`
     * `r2dbc-mysql`: `1.4.1`
     * `r2dbc-mariadb`: `1.3.0`
     * `r2dbc-postgresql`: `1.1.0.RELEASE`

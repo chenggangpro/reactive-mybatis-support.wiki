@@ -27,6 +27,17 @@
 | `com.oracle.database.r2dbc` | `oracle-r2dbc`     | `1.2.0`         |
 
 
+* Branch `4.x`:
+
+| groupId                     | artifactId         | version         |
+|-----------------------------|--------------------|-----------------|
+| `org.mariadb`               | `r2dbc-mariadb`    | `1.1.4`         |
+| `org.postgresql`            | `r2dbc-postgresql` | `1.0.3.RELEASE` |
+| `io.asyncer`                | `r2dbc-mysql`      | `1.0.5`         |
+| `io.r2dbc`                  | `r2dbc-mssql`      | `1.0.2.RELEASE` |
+| `com.oracle.database.r2dbc` | `oracle-r2dbc`     | `1.2.0`         |
+
+
 #### Test Explanation
 
   * `mybatis-r2dbc`
