@@ -28,7 +28,7 @@
   * Both branches have running test with standard r2dbc drivers
   * Test views between r2dbc drivers and branches:
 
-    | r2dbc-driver     | `2.x`-branch | `3.x`-branch | `3.x`-branch |
+    | r2dbc-driver     | `2.x`-branch | `3.x`-branch | `4.x`-branch |
     |------------------|--------------|--------------|--------------|
     | mysql-r2dbc      | ✅            | ✅            | ✅            |
     | mariadb-r2dbc    | ✅            | ✅            | ✅            |
