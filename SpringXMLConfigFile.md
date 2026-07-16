@@ -1,5 +1,5 @@
-#### XML Config File Explanation In Spring Environment
+#### XML Configuration File in a Spring Environment
 
-* Parsing xml config file in spring environment, the `ConnectionFactory` configured in "datasource" label of "environments" label is `UNUSEFUL` in spring environment.
-* The `ConnectionFactory` would be use a spring bean which matched the configuration of spring's configuration properties
-* The other configurations work like the xml-configuration file of `mybatis-r2dbc`.
+* When parsing an XML configuration file in a Spring environment, the `ConnectionFactory` configured in the `dataSource` tag under `environments` is NOT USED.
+* Instead, the `ConnectionFactory` uses a Spring bean that matches the Spring configuration properties.
+* Other configurations work exactly like the standard MyBatis-R2DBC XML configuration file.

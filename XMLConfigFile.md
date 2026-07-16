@@ -1,4 +1,4 @@
-#### XML Config File Explanation
+#### XML Configuration File Explanation
 
 * [Example XML Config File](https://github.com/chenggangpro/reactive-mybatis-support/blob/3.x/mybatis-r2dbc/src/test/resources/MybatisR2dbcConfig.xml)
 * Explanation:
@@ -6,16 +6,16 @@
     ```xml
     <configuration>
     
-      <properties resource="mybatis-config.properties"> <!--keep the original behavior of mybatis3 -->
+      <properties resource="mybatis-config.properties"> <!-- Keeps the original behavior of MyBatis 3 -->
         <!-- other properties-->
         <!-- <property name="" value=""/> -->
       </properties>
     
-      <settings> <!--keep the original behavior of mybatis3 -->
+      <settings> <!-- Keeps the original behavior of MyBatis 3 -->
         <setting name="mapUnderscoreToCamelCase" value="true"/>
       </settings>
     
-      <typeAliases> <!--keep the original behavior of mybatis3 -->
+      <typeAliases> <!-- Keeps the original behavior of MyBatis 3 -->
         <typeAlias alias="Dept" type="pro.chenggang.project.reactive.mybatis.support.common.entity.Dept"/>
         <typeAlias alias="Emp" type="pro.chenggang.project.reactive.mybatis.support.common.entity.Emp"/>
         <typeAlias alias="Subject" type="pro.chenggang.project.reactive.mybatis.support.common.entity.Subject"/>
@@ -24,12 +24,12 @@
       </typeAliases>
     
       <environments default="r2dbc-test">
-        <environment id="mysql"> <!--keep the original behavior of mybatis3 for load matched the specific environment  -->
-          <!-- this node won't be used, but you need to configure it with any content for disable the original xml verification -->
+        <environment id="mysql"> <!-- Keeps the original behavior of MyBatis 3 for loading the matched specific environment -->
+          <!-- This node is not used, but you must configure it with any content to disable the original XML verification -->
           <transactionManager type="NOT_USED" />
-          <!-- if type is configured with "POOLED" then mybatis-r2dbc would wrap the ConnectionFactory with ConnectionPool by using below configure properties name as "pool.xxx" -->
+          <!-- If the type is configured as "POOLED", MyBatis-R2DBC will wrap the ConnectionFactory with a ConnectionPool using the properties prefixed with "pool.xxx" below -->
           <dataSource type="POOLED">
-            <!--connection pool configuration-->
+            <!-- connection pool configuration -->
             <property name="pool.name" value="mysql-connection-pool" />
             <property name="pool.maxSize" value="16" />
             <property name="pool.initialSize" value="4" />
@@ -41,21 +41,21 @@
             <property name="pool.maxLifeTime" value="PT-1S" />
             <property name="pool.validationDepth" value="REMOTE" />
             <property name="pool.validationQuery" value="SELECT 1" />
-            <!-- this property is used to customize ConnectionFactoryOptions with ConnectionFactoryOptionsConfigurer  -->
+            <!-- This property is used to customize ConnectionFactoryOptions with a ConnectionFactoryOptionsConfigurer -->
             <!-- pro.chenggang.project.reactive.mybatis.support.r2dbc.binding.ConnectionFactoryOptionsConfigurer -->
             <property name="pool.configurer" value="${mysql.pool.configurer}" />
-            <!--connection factory configuration-->
+            <!-- connection factory configuration -->
             <property name="driver" value="${mysql.driver}"/>
             <property name="host" value="${mysql.host}"/>
             <property name="port" value="${mysql.port}"/>
             <property name="user" value="${mysql.user}"/>
             <property name="password" value="${mysql.password}"/>
             <property name="database" value="${mysql.database}"/>
-            <!-- this property is used to customize ConnectionPool with ConnectionPoolConfigurationConfigurer  -->
+            <!-- This property is used to customize the ConnectionPool with a ConnectionPoolConfigurationConfigurer -->
             <!-- pro.chenggang.project.reactive.mybatis.support.r2dbc.binding.ConnectionPoolConfigurationConfigurer -->
             <property name="@configurer" value="${mysql.configurer}"/>
-            <!-- this property is used to automatic manage the transaction behaviour , default is true -->
-            <!-- if this property's value is false , then you should manage transaction and resource release manually （NOT RECOMMENDED） -->
+            <!-- This property is used to automatically manage transaction behavior (default is true) -->
+            <!-- If this property is set to false, you must manage transactions and resource release manually (NOT RECOMMENDED) -->
             <property name="@defaultTransactionProxy" value="false"/>
           </dataSource>
         </environment>
@@ -75,8 +75,8 @@
       </environments>
     
     
-      <databaseIdProvider type="DB_VENDOR"> <!--keep the original behavior of mybatis3 -->
-        <!-- this would use R2dbcVendorDatabaseIdProvider as default -->
+      <databaseIdProvider type="DB_VENDOR"> <!-- Keeps the original behavior of MyBatis 3 -->
+        <!-- This uses R2dbcVendorDatabaseIdProvider by default -->
         <property name="MySQL" value="mysql"/>
         <property name="MariaDB" value="mariadb"/>
         <property name="PostgreSQL" value="postgresql"/>
@@ -84,7 +84,7 @@
         <property name="Oracle Database" value="oracle"/>
       </databaseIdProvider>
     
-      <mappers> <!--keep the original behavior of mybatis3 -->
+      <mappers> <!-- Keeps the original behavior of MyBatis 3 -->
         <mapper resource="pro/chenggang/project/reactive/mybatis/support/common/DeptMapper.xml"/>
         <mapper resource="pro/chenggang/project/reactive/mybatis/support/common/EmpMapper.xml"/>
         <mapper resource="pro/chenggang/project/reactive/mybatis/support/common/SubjectMapper.xml"/>
@@ -98,7 +98,7 @@
     * Code sample:
   
     ```java
-    R2dbcXMLConfigBuilder r2dbcXMLConfigBuilder = new R2dbcXMLConfigBuilder(inputStream,"mysql",setupProperties);
+    R2dbcXMLConfigBuilder r2dbcXMLConfigBuilder = new R2dbcXMLConfigBuilder(inputStream, "mysql", setupProperties);
     R2dbcMybatisConfiguration r2dbcMybatisConfiguration = r2dbcXMLConfigBuilder.parse();
     ```
     * [Related Test](https://github.com/chenggangpro/reactive-mybatis-support/blob/3.x/mybatis-r2dbc/src/test/java/pro/chenggang/project/reactive/mybatis/support/r2dbc/binding/MybatisR2dbcXmlConfigTests.java)

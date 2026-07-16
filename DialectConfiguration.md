@@ -1,9 +1,9 @@
 #### Dialect Configuration
 
-* Built-in dialects are located in [package](https://github.com/chenggangpro/reactive-mybatis-support/tree/3.x/mybatis-r2dbc/src/main/java/pro/chenggang/project/reactive/mybatis/support/r2dbc/executor/placeholder/dialect).
-* You can define a customized `PlaceholderDialect` then register it into `R2dbcMybatisConfiguration`
-* The placeholder dialect's process is located in [DefaultPlaceholderFormatter](https://github.com/chenggangpro/reactive-mybatis-support/blob/3.x/mybatis-r2dbc/src/main/java/pro/chenggang/project/reactive/mybatis/support/r2dbc/executor/placeholder/defaults/DefaultPlaceholderFormatter.java).
-* More detail see the source code please.
+* Built-in dialects are located in the [dialect package](https://github.com/chenggangpro/reactive-mybatis-support/tree/3.x/mybatis-r2dbc/src/main/java/pro/chenggang/project/reactive/mybatis/support/r2dbc/executor/placeholder/dialect).
+* You can define a customized `PlaceholderDialect` and register it with `R2dbcMybatisConfiguration`.
+* The placeholder dialect processing is located in [DefaultPlaceholderFormatter](https://github.com/chenggangpro/reactive-mybatis-support/blob/3.x/mybatis-r2dbc/src/main/java/pro/chenggang/project/reactive/mybatis/support/r2dbc/executor/placeholder/defaults/DefaultPlaceholderFormatter.java).
+* Please refer to the source code for more details.
 
 > Clickhouse Dialect ⬇️
 
@@ -38,14 +38,14 @@ public class ClickhousePlaceholderDialect implements NamePlaceholderDialect {
 }
 ```
 
-then register it into `R2dbcMybatisConfiguration`:
+Then register it with `R2dbcMybatisConfiguration`:
 
 ```java
 R2dbcMybatisConfiguration r2dbcMybatisConfiguration = ...
 r2dbcMybatisConfiguration.getPlaceholderDialectRegistry().register(new ClickhousePlaceholderDialect());
 ```
 
-in spring application:
+In a Spring application:
 
 ```java
 @Bean

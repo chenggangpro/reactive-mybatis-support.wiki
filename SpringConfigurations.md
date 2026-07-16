@@ -1,10 +1,10 @@
-#### Configuration properties
+#### Configuration Properties
 
-* The namespace in properties of original `mybatis3`'s configuration is move to `r2dbc.mybaitis.xxxx`
-* The configuration of `ConnectionFactory` is located in namespace `spring.r2dbc.mybatis.xxxx`
-* The `mybatis-r2dbc` configuration properties --> [R2dbcMybatisProperties](https://github.com/chenggangpro/reactive-mybatis-support/blob/3.x/mybatis-r2dbc-spring/src/main/java/pro/chenggang/project/reactive/mybatis/support/r2dbc/spring/properties/R2dbcMybatisProperties.java)
-* The `ConnectionFactory` configuration properties --> [R2dbcMybatisConnectionFactoryProperties](https://github.com/chenggangpro/reactive-mybatis-support/blob/3.x/mybatis-r2dbc-spring/src/main/java/pro/chenggang/project/reactive/mybatis/support/r2dbc/spring/properties/R2dbcMybatisConnectionFactoryProperties.java)
-* Sample configuration yaml:
+* The property namespace of the original MyBatis 3 configuration has been moved to `r2dbc.mybatis.xxxx`.
+* The `ConnectionFactory` configuration is located under the namespace `spring.r2dbc.mybatis.xxxx`.
+* The MyBatis-R2DBC configuration properties -> [R2dbcMybatisProperties](https://github.com/chenggangpro/reactive-mybatis-support/blob/3.x/mybatis-r2dbc-spring/src/main/java/pro/chenggang/project/reactive/mybatis/support/r2dbc/spring/properties/R2dbcMybatisProperties.java)
+* The `ConnectionFactory` configuration properties -> [R2dbcMybatisConnectionFactoryProperties](https://github.com/chenggangpro/reactive-mybatis-support/blob/3.x/mybatis-r2dbc-spring/src/main/java/pro/chenggang/project/reactive/mybatis/support/r2dbc/spring/properties/R2dbcMybatisConnectionFactoryProperties.java)
+* Sample configuration (`yaml`):
 
     ```yaml
     r2dbc:
@@ -33,20 +33,16 @@
             max-create-connection-time: PT30S
     ```
 
+#### Auto-Configuration
 
-#### Auto Configuration
+* The R2DBC auto-configuration is located in [R2dbcMybatisAutoConfiguration](https://github.com/chenggangpro/reactive-mybatis-support/blob/3.x/mybatis-r2dbc-spring/src/main/java/pro/chenggang/project/reactive/mybatis/support/r2dbc/spring/configuration/R2dbcMybatisAutoConfiguration.java).
+* If you want to customize the `ConnectionFactory`, you must define a bean of type [ConnectionFactoryOptionsCustomizer](https://github.com/chenggangpro/reactive-mybatis-support/blob/3.x/mybatis-r2dbc-spring/src/main/java/pro/chenggang/project/reactive/mybatis/support/r2dbc/spring/support/ConnectionFactoryOptionsCustomizer.java) in the Spring environment.
+* If you want to customize the `ConnectionPoolConfiguration`, you must define a bean of type [ConnectionPoolConfigurationCustomizer](https://github.com/chenggangpro/reactive-mybatis-support/blob/3.x/mybatis-r2dbc-spring/src/main/java/pro/chenggang/project/reactive/mybatis/support/r2dbc/spring/support/ConnectionPoolConfigurationCustomizer.java) in the Spring environment.
+* Both `ConnectionFactoryOptionsCustomizer` and `ConnectionPoolConfigurationCustomizer` have a default method named `Optional<String> routingName()`. The default return value is `Optional.empty()`, which means the customizer will be applied to every connection factory or connection pool configuration. If the return value matches the name of a routing connection factory, the customizer will only apply to that specific routing connection factory or pool configuration. 
+* If you want to customize `R2dbcMybatisConfiguration`, you must define a bean of type [R2dbcMybatisConfigurationCustomizer](https://github.com/chenggangpro/reactive-mybatis-support/blob/3.x/mybatis-r2dbc-spring/src/main/java/pro/chenggang/project/reactive/mybatis/support/r2dbc/spring/support/R2dbcMybatisConfigurationCustomizer.java) in the Spring environment.
 
-* The r2dbc auto-configuration is located in [R2dbcMybatisAutoConfiguration](https://github.com/chenggangpro/reactive-mybatis-support/blob/3.x/mybatis-r2dbc-spring/src/main/java/pro/chenggang/project/reactive/mybatis/support/r2dbc/spring/configuration/R2dbcMybatisAutoConfiguration.java)
-* If you want to customize `ConnectionFactory`, you should define a bean in spring environment which type is [ConnectionFactoryOptionsCustomizer](https://github.com/chenggangpro/reactive-mybatis-support/blob/3.x/mybatis-r2dbc-spring/src/main/java/pro/chenggang/project/reactive/mybatis/support/r2dbc/spring/support/ConnectionFactoryOptionsCustomizer.java)
-* If you want to customize `ConnectionPoolConfiguration`, you should define a bean in spring environment which type is [ConnectionPoolConfigurationCustomizer](https://github.com/chenggangpro/reactive-mybatis-support/blob/3.x/mybatis-r2dbc-spring/src/main/java/pro/chenggang/project/reactive/mybatis/support/r2dbc/spring/support/ConnectionPoolConfigurationCustomizer.java)
-* Both `ConnectionFactoryOptionsCustomizer` and `ConnectionPoolConfigurationCustomizer` have a default method named as `Optional<String> routingName()`, the default value returned by this method is an `Optional.empty()`, it means the customizer will be used for each connection factory or connection pool configuration. If the return value of this method is equal to the name of the routing connection factory, this customizer will customize specific routing connection factory or routing connection pool configuration only. 
-* If you want to customize `R2dbcMybatisConfiguration`, you should define a bean in spring environment which type is [R2dbcMybatisConfigurationCustomizer](https://github.com/chenggangpro/reactive-mybatis-support/blob/3.x/mybatis-r2dbc-spring/src/main/java/pro/chenggang/project/reactive/mybatis/support/r2dbc/spring/support/R2dbcMybatisConfigurationCustomizer.java)
+#### Mapper Scanning
 
-#### Mapper Scan
-
-* The original `@MapperScan` is replaced with `@R2dbcMapperScan`
-* The original `@MapperScans` is replaced with `@R2dbcMapperScans`
-* Mapped method can be annotated with `@Repository` as well. [Related Test](https://github.com/chenggangpro/reactive-mybatis-support/blob/3.x/mybatis-r2dbc-spring/src/test/java/pro/chenggang/project/reactive/mybatis/support/r2dbc/spring/test/mapper/repository/SimpleQueryRepositoryTests.java)
-
-
-
+* The original `@MapperScan` has been replaced with `@R2dbcMapperScan`.
+* The original `@MapperScans` has been replaced with `@R2dbcMapperScans`.
+* Mapped interfaces can also be annotated with `@Repository`. [Related Test](https://github.com/chenggangpro/reactive-mybatis-support/blob/3.x/mybatis-r2dbc-spring/src/test/java/pro/chenggang/project/reactive/mybatis/support/r2dbc/spring/test/mapper/repository/SimpleQueryRepositoryTests.java)

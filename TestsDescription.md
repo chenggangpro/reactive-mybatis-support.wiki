@@ -1,11 +1,11 @@
-#### Test environment
+#### Test Environment
 
-* Test run with testcontainer framework, so you should have a docker runtime in running machine.
-* Branch `3.x` use `toolchains` maven plugin to compile with multiple JDKs. The `toolchains` configuration file is [toolchains.xml](https://github.com/chenggangpro/reactive-mybatis-support/blob/3.x/toolchains.xml)
-* The `toolchains` maven plugin use `sdkman` to auto manager JDK versions.
-* I only test with `Terminus` JDK
+* Tests are run using the Testcontainers framework, so a Docker runtime is required on your local machine.
+* Branch `3.x` uses the Toolchains Maven plugin to compile with multiple JDKs. The `toolchains` configuration file is [toolchains.xml](https://github.com/chenggangpro/reactive-mybatis-support/blob/3.x/toolchains.xml).
+* The Toolchains Maven plugin uses `sdkman` to automatically manage JDK versions.
+* Tested exclusively with the Temurin JDK.
 
-#### R2dbc Driver Version
+#### R2DBC Driver Versions
 
 * Branch `2.x`:
 
@@ -50,19 +50,19 @@
     │               └── reactive
     │                   └── mybatis
     │                       └── support
-    │                           ├── MybatisR2dbcBaseTests.java # Base Test for environment configrations
+    │                           ├── MybatisR2dbcBaseTests.java # Base test for environment configurations
     │                           ├── common
-    │                           │   ├── entity # common entities
+    │                           │   ├── entity # Common entities
     │                           │   │   ├── Dept.java
     │                           │   │   ├── Emp.java
     │                           │   │   ├── Subject.java
     │                           │   │   ├── SubjectContent.java
     │                           │   │   ├── SubjectData.java
     │                           │   │   └── extend
-    │                           │   │       ├── DeptWithEmpList.java # one to many mapping entity
-    │                           │   │       ├── EmpWithDept.java  # one to one mapping entity
-    │                           │   │       └── SubjectWithSubjectData.java # one to many mapping entity
-    │                           │   ├── mapper # common mapper
+    │                           │   │       ├── DeptWithEmpList.java # One-to-many mapping entity
+    │                           │   │       ├── EmpWithDept.java  # One-to-one mapping entity
+    │                           │   │       └── SubjectWithSubjectData.java # One-to-many mapping entity
+    │                           │   ├── mapper # Common mappers
     │                           │   │   ├── DeptMapper.java
     │                           │   │   ├── EmpMapper.java
     │                           │   │   ├── SubjectDataMapper.java
@@ -76,9 +76,9 @@
     │                           │   │       ├── SubjectDataDynamicSqlSupport.java
     │                           │   │       ├── SubjectDynamicMapper.java
     │                           │   │       └── SubjectDynamicSqlSupport.java
-    │                           │   ├── option # common enum definiton
+    │                           │   ├── option # Common enum definitions
     │                           │   │   └── SubjectDataAnEnum.java
-    │                           │   └── testcontainers # testcontainer initializtions
+    │                           │   └── testcontainers # Testcontainers initialization
     │                           │       ├── DatabaseInitialization.java
     │                           │       ├── MariadbTestContainerInitialization.java
     │                           │       ├── MysqlTestContainerInitialization.java
@@ -86,68 +86,68 @@
     │                           │       ├── PostgresqlTestContainerInitialization.java
     │                           │       ├── SqlServerTestContainerInitialization.java
     │                           │       └── support
-    │                           │           └── ScriptRunner.java # customized sql script runner for changing `DELIMITER` in `init-script` sql file
+    │                           │           └── ScriptRunner.java # Customized SQL script runner for changing DELIMITER in init-script SQL file
     │                           └── r2dbc
-    │                               ├── binding # r2dbc binding tests
+    │                               ├── binding # R2DBC binding tests
     │                               │   ├── BindingMapperTests.java
     │                               │   ├── BindingSimpleTests.java
     │                               │   ├── MybatisR2dbcXmlConfigTests.java
     │                               │   ├── MysqlConnectionFactoryOptionsConfigurer.java
     │                               │   ├── MysqlConnectionPoolConfigurationConfigurer.java
     │                               │   └── PostgresqlConnectionFactoryOptionsConfigurer.java
-    │                               ├── execution  # r2dbc execution tests
-    │                               │   ├── procedure # the tests related to procedure
+    │                               ├── execution  # R2DBC execution tests
+    │                               │   ├── procedure # Tests related to procedures
     │                               │   │   ├── ProcedureMapper.java
     │                               │   │   ├── ProcedureMapperTests.java
     │                               │   │   └── SimpleRowProcedureData.java
     │                               │   ├── query
-    │                               │   │   ├── dynamic # the tests related to `mybatis-dynamic-sql`
+    │                               │   │   ├── dynamic # Tests related to mybatis-dynamic-sql
     │                               │   │   │   ├── DynamicQueryMapper.java
     │                               │   │   │   └── DynamicQueryMapperTests.java
-    │                               │   │   ├── many # the tests related to query with many results
+    │                               │   │   ├── many # Tests related to querying with many results
     │                               │   │   │   ├── ManyQueryMapper.java
     │                               │   │   │   └── ManyQueryMapperTests.java
-    │                               │   │   └── simple # the tests related to query with simple result
+    │                               │   │   └── simple # Tests related to querying with a simple result
     │                               │   │       ├── SimpleQueryMapper.java
     │                               │   │       └── SimpleQueryMapperTests.java
-    │                               │   ├── transaction # the tests related to transaction
-    │                               │   │   ├── delete # the tests related to delete
+    │                               │   ├── transaction # Tests related to transactions
+    │                               │   │   ├── delete # Tests related to delete operations
     │                               │   │   │   ├── DeleteMapper.java
     │                               │   │   │   └── DeleteMapperTest.java
-    │                               │   │   ├── insert # the tests related to insert
+    │                               │   │   ├── insert # Tests related to insert operations
     │                               │   │   │   ├── InsertMapper.java
     │                               │   │   │   └── InsertMapperTest.java
-    │                               │   │   ├── parallel # the tests related to parallel running
+    │                               │   │   ├── parallel # Tests related to parallel execution
     │                               │   │   │   └── ParallelTransactionTest.java
-    │                               │   │   └── update # the tests related to update
+    │                               │   │   └── update # Tests related to update operations
     │                               │   │       ├── UpdateMapper.java
     │                               │   │       └── UpdateMapperTest.java
     │                               │   └── type
-    │                               │       ├── adapter # the tests related to `R2dbcTypeHandlerAdapter`
+    │                               │       ├── adapter # Tests related to R2dbcTypeHandlerAdapter
     │                               │       │   ├── AdapterMapper.java
     │                               │       │   └── AdapterMapperTests.java
-    │                               │       ├── basic # the tests related to basic type handling
+    │                               │       ├── basic # Tests related to basic type handling
     │                               │       │   ├── BasicTypeMapper.java
     │                               │       │   └── BasicTypeMapperTests.java
-    │                               │       └── enums # the tests related to enums
+    │                               │       └── enums # Tests related to enums
     │                               │           ├── EnumRelatedMapper.java
     │                               │           ├── EnumRelatedMapperTests.java
     │                               │           ├── SpecificEnumType.java
     │                               │           └── SpecificEnumTypeR2dbcTypeHandlerAdapter.java
-    │                               └── support # the tests related to procedure
+    │                               └── support # Tests related to procedures
     │                                   └── ProxyInstanceFactoryTest.java
     └── resources
-        ├── MybatisR2dbcConfig.xml # the mybatis xml config file
+        ├── MybatisR2dbcConfig.xml # The MyBatis XML config file
         ├── container-license-acceptance.txt
-        ├── logback.xml # the log configuration
-        ├── mybatis-config.properties # the mybatis config properties in config xml 
+        ├── logback.xml # The log configuration
+        ├── mybatis-config.properties # The MyBatis config properties in the XML config 
         ├── pro
         │   └── chenggang
         │       └── project
         │           └── reactive
         │               └── mybatis
         │                   └── support
-        │                       ├── common # # the mapper xml associated with mapper interface
+        │                       ├── common # The mapper XML associated with mapper interfaces
         │                       │   ├── DeptMapper.xml
         │                       │   ├── EmpMapper.xml
         │                       │   ├── SubjectDataMapper.xml
@@ -175,7 +175,7 @@
         │                                   │   └── BasicTypeMapper.xml
         │                                   └── enums
         │                                       └── EnumRelatedMapper.xml
-        └── sql-script # the database init sql script
+        └── sql-script # The database initialization SQL scripts
             ├── init_mariadb.sql
             ├── init_mssql.sql
             ├── init_mysql.sql
@@ -196,10 +196,10 @@
     │                           └── r2dbc
     │                               └── spring
     │                                   ├── application
-    │                                   │   ├── MybatisR2dbcApplication.java # the main spring application
+    │                                   │   ├── MybatisR2dbcApplication.java # The main Spring application
     │                                   │   ├── configuration
-    │                                   │   │   └── ApplicationConfiguration.java # the extra configuration
-    │                                   │   ├── mapper # mapper interfaces
+    │                                   │   │   └── ApplicationConfiguration.java # Extra configurations
+    │                                   │   ├── mapper # Mapper interfaces
     │                                   │   │   ├── query
     │                                   │   │   │   ├── dynamic
     │                                   │   │   │   │   └── DynamicQueryMapper.java
@@ -225,14 +225,14 @@
     │                                   │   │           ├── EnumRelatedMapper.java
     │                                   │   │           ├── SpecificEnumType.java
     │                                   │   │           └── SpecificEnumTypeR2dbcTypeHandlerAdapter.java
-    │                                   │   └── service # the service
+    │                                   │   └── service # Services
     │                                   │       ├── ApplicationService.java
     │                                   │       ├── DynamicRoutingService.java
     │                                   │       └── impl
     │                                   │           ├── ApplicationServiceImpl.java
     │                                   │           └── DynamicRoutingServiceImpl.java
     │                                   ├── common
-    │                                   │   ├── entity # the common entities
+    │                                   │   ├── entity # Common entities
     │                                   │   │   ├── Dept.java
     │                                   │   │   ├── Emp.java
     │                                   │   │   ├── Subject.java
@@ -242,7 +242,7 @@
     │                                   │   │       ├── DeptWithEmpList.java
     │                                   │   │       ├── EmpWithDept.java
     │                                   │   │       └── SubjectWithSubjectData.java
-    │                                   │   ├── mapper # the common mapper interface
+    │                                   │   ├── mapper # Common mapper interfaces
     │                                   │   │   ├── DeptMapper.java
     │                                   │   │   ├── EmpMapper.java
     │                                   │   │   ├── SubjectDataMapper.java
@@ -256,26 +256,26 @@
     │                                   │   │       ├── SubjectDataDynamicSqlSupport.java
     │                                   │   │       ├── SubjectDynamicMapper.java
     │                                   │   │       └── SubjectDynamicSqlSupport.java
-    │                                   │   ├── option # the common enum
+    │                                   │   ├── option # Common enums
     │                                   │   │   └── SubjectDataAnEnum.java
-    │                                   │   └── testcontainers # the test container initialization
+    │                                   │   └── testcontainers # Testcontainers initialization
     │                                   │       ├── DatabaseInitialization.java
     │                                   │       ├── MariadbTestContainerInitialization.java
     │                                   │       ├── MysqlTestContainerInitialization.java
     │                                   │       ├── OracleTestContainerInitialization.java
     │                                   │       ├── PostgresqlTestContainerInitialization.java
     │                                   │       ├── SqlServerTestContainerInitialization.java
-    │                                   │       └── support # the customized sql script runner
+    │                                   │       └── support # Customized SQL script runner
     │                                   │           └── ScriptRunner.java
     │                                   └── test
-    │                                       ├── MybatisR2dbcApplicationTests.java # the standard spring application test 
-    │                                       ├── MybatisR2dbcBaseTests.java # the standard base test
-    │                                       ├── MybatisR2dbcRoutingApplicationTests.java # the spring application test with dynamic routing database
-    │                                       ├── MybatisR2dbcXmlConfigApplicationTests.java # the spring application test with parsing mybatis xml config file
-    │                                       ├── config # extra test configs
+    │                                       ├── MybatisR2dbcApplicationTests.java # Standard Spring application tests 
+    │                                       ├── MybatisR2dbcBaseTests.java # Standard base tests
+    │                                       ├── MybatisR2dbcRoutingApplicationTests.java # Spring application tests with dynamic database routing
+    │                                       ├── MybatisR2dbcXmlConfigApplicationTests.java # Spring application tests for parsing MyBatis XML config files
+    │                                       ├── config # Extra test configurations
     │                                       │   ├── MysqlConnectionFactoryOptionsConfigurer.java
     │                                       │   └── PostgresqlConnectionFactoryOptionsConfigurer.java
-    │                                       ├── mapper # test mapper interfaces
+    │                                       ├── mapper # Test mapper interfaces
     │                                       │   ├── query
     │                                       │   │   ├── dynamic
     │                                       │   │   │   └── DynamicQueryMapperTests.java
@@ -302,17 +302,17 @@
     │                                       │       └── enums
     │                                       │           ├── EnumOrdinalRelatedMapperTests.java
     │                                       │           └── EnumRelatedMapperTests.java
-    │                                       └── service # the test services
+    │                                       └── service # Test services
     │                                           ├── ApplicationServiceTests.java
     │                                           └── DynamicRoutingServiceTests.java
     └── resources
-        ├── MybatisR2dbcConfig.xml # the mybatis xml config file
-        ├── application-routing.yml # the spring boot yaml config file with dynamic routing database configuration 
-        ├── application-standard.yml # the spring boot yaml config file with standard configuration 
-        ├── application-xml-config.yml # the spring boot yaml config file with mybatis xml parsing configuration 
+        ├── MybatisR2dbcConfig.xml # The MyBatis XML config file
+        ├── application-routing.yml # Spring Boot YAML config file with dynamic database routing configuration 
+        ├── application-standard.yml # Spring Boot YAML config file with standard configuration 
+        ├── application-xml-config.yml # Spring Boot YAML config file with MyBatis XML parsing configuration 
         ├── container-license-acceptance.txt
         ├── logback-spring.xml
-        ├── mapper # the mapper xml file associated with mapper interface
+        ├── mapper # The mapper XML file associated with mapper interfaces
         │   ├── common
         │   │   ├── DeptMapper.xml
         │   │   ├── EmpMapper.xml
@@ -340,7 +340,7 @@
         │       └── enums
         │           └── EnumRelatedMapper.xml
         ├── mybatis-config.properties
-        ├── sql-script the database init sql script
+        ├── sql-script # Database initialization SQL scripts
         │   ├── init_mssql.sql
         │   ├── init_mysql.sql
         │   ├── init_oracle.sql
